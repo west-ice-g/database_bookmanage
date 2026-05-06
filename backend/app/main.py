@@ -1,5 +1,7 @@
+import os
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
@@ -15,6 +17,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# 头像上传目录
+uploads_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "uploads", "avatars")
+os.makedirs(uploads_dir, exist_ok=True)
+app.mount("/api/uploads", StaticFiles(directory=os.path.dirname(uploads_dir)), name="uploads")
 
 from app.routers import reader, book, category, borrow, admin
 

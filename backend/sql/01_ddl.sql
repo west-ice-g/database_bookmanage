@@ -24,8 +24,10 @@ CREATE TABLE IF NOT EXISTS reader (
   reader_type ENUM('student','teacher') NOT NULL DEFAULT 'student',
   max_borrow  INT          DEFAULT 5,
   phone       VARCHAR(20),
-  email       VARCHAR(100),
-  status      TINYINT      DEFAULT 1,
+  email          VARCHAR(100),
+  password_hash  VARCHAR(255) NOT NULL,
+  avatar         VARCHAR(255) NOT NULL DEFAULT '',
+  status         TINYINT      DEFAULT 1,
   created_at  DATETIME     DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -62,6 +64,7 @@ CREATE TABLE IF NOT EXISTS admin (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(50)  NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
+  avatar        VARCHAR(255) NOT NULL DEFAULT '',
   role          ENUM('super','normal') DEFAULT 'normal',
   created_at    DATETIME     DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;

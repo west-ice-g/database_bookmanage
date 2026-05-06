@@ -23,3 +23,14 @@ class TokenResponse(BaseModel):
     token_type: str = "bearer"
     username: str
     role: str
+    avatar: str = ""
+
+
+class AdminMeResponse(BaseModel):
+    id: int
+    username: str
+    role: str
+    avatar: str = ""
+
+    class Config:
+        from_attributes = True

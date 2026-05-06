@@ -13,5 +13,7 @@ class Reader(Base):
     max_borrow = Column(Integer, default=5)
     phone = Column(String(20))
     email = Column(String(100))
+    password_hash = Column(String(255), nullable=False)
+    avatar = Column(String(255), default="")
     status = Column(Integer, default=1)
     created_at = Column(DateTime, default=func.now())
