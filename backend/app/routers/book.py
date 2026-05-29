@@ -79,6 +79,16 @@ def delete_book(book_id: int, db: Session = Depends(get_db)):
     book = db.query(Book).filter(Book.id == book_id).first()
     if not book:
         raise HTTPException(status_code=404, detail="图书不存在")
+
+    has_active = db.execute(
+        text("SELECT COUNT(*) FROM borrow WHERE book_id = :bid AND status IN ('borrowed','overdue') FOR UPDATE"),
+        {"bid": book_id}
+    ).scalar()
+
+    if has_active:
+        raise HTTPException(status_code=400, detail="该图书尚有未归还记录，无法删除")
+
+    db.execute(text("DELETE FROM borrow WHERE book_id = :bid"), {"bid": book_id})
     db.delete(book)
     db.commit()
     return {"message": "图书已删除"}

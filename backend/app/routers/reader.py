@@ -48,7 +48,7 @@ def get_current_reader(authorization: str = Header(None), db: Session = Depends(
 @router.get("", response_model=List[ReaderResponse])
 def list_readers(
     keyword: str = "",
-    status: int = None,
+    status: int = 1,
     db: Session = Depends(get_db)
 ):
     q = db.query(Reader)
@@ -56,8 +56,7 @@ def list_readers(
         q = q.filter(
             Reader.name.contains(keyword) | Reader.card_no.contains(keyword)
         )
-    if status is not None:
-        q = q.filter(Reader.status == status)
+    q = q.filter(Reader.status == status)
     return q.all()
 
 
